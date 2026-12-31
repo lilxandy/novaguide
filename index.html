@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOVA Guide · Revista Digital — Qué comer en San Luis Potosí</title>
+<meta name="description" content="Nova Guide Revista Digital: reseñas elegantes y con barrio para decidir qué comer en San Luis Potosí. Sabor, precio, atención, limpieza, porciones y variedad, evaluados en novas de 1 a 5.">
+<meta property="og:title" content="NOVA Guide · Revista Digital">
+<meta property="og:description" content="Michelin con barrio: la guía para decidir qué comer en San Luis Potosí.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/nova-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Great+Vibes&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--morado:#2a0a4a;--morado2:#4b1d7a;--dorado:#c9a227;--dorado2:#e6c65c;--marfil:#faf6ec;--papel:#fffdf7;--tinta:#241631;--suave:#6f6280;--linea:#e7dcc3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--marfil);color:var(--tinta);font-family:'Source Serif 4',Georgia,serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font-family:Inter,system-ui,sans-serif;cursor:pointer}
+a{color:var(--morado2)}
+/* Splash app */
+#splash{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 0%,#4b1d7a 0%,#2a0a4a 60%,#18052e 100%);z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--marfil);transition:opacity .7s ease}
+#splash.on{display:flex}#splash.fuera{opacity:0;pointer-events:none}
+#splash img{width:120px;filter:drop-shadow(0 0 22px rgba(230,198,92,.55));animation:giro 2.4s ease both}
+@keyframes giro{from{transform:rotate(-40deg) scale(.6);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+#splash .marca{font-family:'Playfair Display',serif;font-weight:900;letter-spacing:.35em;font-size:30px;text-indent:.35em}
+#splash .marca em{font-family:'Great Vibes',cursive;font-weight:400;letter-spacing:0;color:var(--dorado2);font-size:38px}
+#splash .credito{font-family:Inter,sans-serif;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:#cbb8e8;animation:sube 1s .5s ease both}
+@keyframes sube{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Masthead */
+header{background:linear-gradient(180deg,#34105e,#2a0a4a);color:var(--marfil);text-align:center;padding:26px 16px 0;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 50% -20%,rgba(230,198,92,.22),transparent 60%)}
+.mast{position:relative;max-width:1080px;margin:auto}
+.edicion{display:flex;justify-content:space-between;gap:12px;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#cbb8e8;border-bottom:1px solid rgba(201,162,39,.45);padding-bottom:10px}
+.mast h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(52px,11vw,104px);letter-spacing:.14em;line-height:1;margin:14px 0 0;text-indent:.14em}
+.mast h1 em{font-family:'Great Vibes',cursive;font-weight:400;letter-spacing:0;color:var(--dorado2);font-size:.82em;margin-left:-.12em}
+.lema{font-style:italic;color:#e9ddf7;font-size:clamp(15px,2.6vw,19px);margin:4px 0 16px}
+.lema b{color:var(--dorado2);font-weight:600}
+.estrella{width:54px;margin:2px auto 0;filter:drop-shadow(0 0 12px rgba(230,198,92,.6))}
+nav{position:sticky;top:0;z-index:60;background:rgba(42,10,74,.97);backdrop-filter:blur(8px);border-top:1px solid rgba(201,162,39,.5);border-bottom:3px double var(--dorado)}
+nav .fila{max-width:1080px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
+nav .fila::-webkit-scrollbar{display:none}
+nav button{background:none;border:1px solid transparent;color:#e9ddf7;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.06em;white-space:nowrap;transition:.25s}
+nav button:hover{color:#fff;border-color:rgba(201,162,39,.6)}
+nav button.act{background:var(--dorado);color:#2a0a4a}
+main{max-width:1080px;margin:auto;padding:22px 16px 70px}
+.buscador{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 18px}
+.buscador .caja{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:var(--papel);border:1px solid var(--linea);border-radius:999px;padding:11px 16px;box-shadow:0 2px 10px rgba(42,10,74,.05)}
+.buscador input{border:0;outline:0;background:none;flex:1;font-family:Inter,sans-serif;font-size:15px;color:var(--tinta)}
+.chip{background:var(--papel);border:1px solid var(--linea);color:var(--morado2);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;transition:.2s}
+.chip.act{background:var(--morado);color:var(--dorado2);border-color:var(--morado)}
+.aviso{background:#f3ead2;border:1px solid var(--linea);border-radius:14px;padding:12px 16px;font-size:15px;margin-bottom:18px;display:none}
+.aviso.on{display:block}
+/* Portada */
+.portada{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(42,10,74,.28);cursor:pointer;background:#1c0736;animation:entra .8s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.portada img{width:100%;height:min(62vh,540px);object-fit:cover;opacity:.92;transition:transform 6s ease}
+.portada:hover img{transform:scale(1.04)}
+.portada .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,5,46,.12) 30%,rgba(24,5,46,.88) 88%)}
+.portada .texto{position:absolute;left:0;right:0;bottom:0;padding:26px;color:#fff}
+.kicker{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--dorado2)}
+.portada h2{font-family:'Playfair Display',serif;font-size:clamp(34px,6.4vw,62px);line-height:1.04;margin:8px 0}
+.portada p{max-width:640px;font-size:17px;color:#f1e8fb}
+.sello{position:absolute;top:18px;right:18px;background:rgba(42,10,74,.88);border:1.5px solid var(--dorado);color:#fff;border-radius:50%;width:92px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(6deg);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.sello b{font-family:'Playfair Display',serif;font-size:27px;color:var(--dorado2);line-height:1}
+.sello span{font-family:Inter,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.titulo-seccion{display:flex;align-items:center;gap:16px;margin:38px 0 18px}
+.titulo-seccion:before,.titulo-seccion:after{content:"";flex:1;border-top:1px solid var(--linea)}
+.titulo-seccion h3{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,34px);color:var(--morado);text-align:center}
+.titulo-seccion small{display:block;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--dorado);margin-bottom:4px}
+/* Tarjetas */
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.tarjeta{background:var(--papel);border:1px solid var(--linea);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(42,10,74,.07);cursor:pointer;transition:transform .35s ease,box-shadow .35s ease;animation:entra .7s ease both;position:relative}
+.tarjeta:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(42,10,74,.16)}
+.tarjeta .foto{height:205px;overflow:hidden;background:linear-gradient(135deg,#4b1d7a,#2a0a4a)}
+.tarjeta .foto img{width:100%;height:100%;object-fit:cover;transition:transform 5s ease}
+.tarjeta:hover .foto img{transform:scale(1.06)}
+.tarjeta .cuerpo{padding:18px 18px 20px}
+.tarjeta .meta{display:flex;justify-content:space-between;gap:10px;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+.tarjeta h4{font-family:'Playfair Display',serif;font-size:25px;line-height:1.12;color:var(--morado);margin:8px 0}
+.tarjeta p{color:#4c3d5e;font-size:15.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.puntaje{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:#f6edd3;border:1px solid #e3cf8f;color:#7a5c00;border-radius:999px;padding:6px 12px;font-family:Inter,sans-serif;font-weight:700;font-size:14px}
+.corazon{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(42,10,74,.55);color:#fff;font-size:20px;line-height:1;backdrop-filter:blur(4px);transition:.2s;z-index:2}
+.corazon.fav{background:#b3123f;border-color:#ffd3df;transform:scale(1.08)}
+.vacio{text-align:center;padding:56px 20px;color:var(--suave);font-size:18px}
+.vacio .grande{font-size:44px;margin-bottom:10px}
+/* Premios / Sobre */
+.panel{background:linear-gradient(160deg,#34105e,#22083f);color:#f3ebfd;border-radius:22px;padding:34px 28px;box-shadow:0 16px 38px rgba(42,10,74,.25)}
+.panel h3{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,42px);color:#fff;margin-bottom:12px}
+.panel h3 em{font-family:'Great Vibes',cursive;color:var(--dorado2);font-weight:400}
+.panel p{font-size:17.5px;line-height:1.65;max-width:760px}
+.criterios{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:22px}
+.criterios div{border:1px solid rgba(201,162,39,.5);border-radius:14px;padding:14px;text-align:center;font-family:Inter,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.criterios b{display:block;font-family:'Playfair Display',serif;font-size:21px;color:var(--dorado2);text-transform:none;letter-spacing:0;margin-bottom:4px}
+.sobre{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;background:var(--papel);border:1px solid var(--linea);border-radius:22px;padding:28px}
+.sobre img{width:120px}
+.sobre h3{font-family:'Playfair Display',serif;font-size:30px;color:var(--morado);margin-bottom:8px}
+.sobre p{font-size:17px;line-height:1.65;color:#4c3d5e}
+@media(max-width:560px){.sobre{grid-template-columns:1fr;text-align:center}.sobre img{margin:auto}.portada .texto{padding:20px}.sello{width:78px;height:78px}}
+/* Lector */
+#lector{position:fixed;inset:0;background:var(--marfil);z-index:120;overflow-y:auto;display:none;animation:pagina .45s ease both}
+#lector.on{display:block}
+@keyframes pagina{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+.lector-barra{position:sticky;top:0;z-index:5;background:rgba(42,10,74,.97);color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px}
+.lector-barra .marca{font-family:'Playfair Display',serif;letter-spacing:.22em;font-weight:700;flex:1;text-align:center}
+.lector-barra button{background:rgba(255,255,255,.1);border:1px solid rgba(201,162,39,.55);color:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600}
+.lector-foto{width:100%;height:min(46vh,420px);object-fit:cover}
+.articulo{max-width:760px;margin:auto;padding:28px 20px 80px}
+.articulo .kicker{color:var(--dorado)}
+.articulo h2{font-family:'Playfair Display',serif;font-size:clamp(34px,6vw,54px);line-height:1.05;color:var(--morado);margin:10px 0}
+.articulo .fecha{font-family:Inter,sans-serif;color:var(--suave);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 26px}
+.acciones a,.acciones button{text-decoration:none;background:var(--morado);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-family:Inter,sans-serif;font-weight:700;font-size:14px}
+.acciones .claro{background:#f6edd3;color:#7a5c00;border:1px solid #e3cf8f}
+.contenido{font-size:18.5px;line-height:1.75;color:#33244a}
+.contenido p{margin:0 0 18px}
+.contenido img{border-radius:16px;margin:20px auto;box-shadow:0 10px 26px rgba(42,10,74,.15)}
+.contenido table{width:100%;border-collapse:collapse;margin:20px 0;font-size:16px;background:var(--papel)}
+.contenido td,.contenido th{border:1px solid var(--linea);padding:10px 12px;text-align:left}
+.contenido h2,.contenido h3{font-family:'Playfair Display',serif;color:var(--morado);margin:26px 0 10px}
+.contenido iframe,.contenido script,.contenido style{display:none}
+footer{background:#22083f;color:#cbb8e8;text-align:center;padding:38px 18px 46px;font-size:15px}
+footer .marca{font-family:'Playfair Display',serif;letter-spacing:.3em;color:#fff;font-size:22px;margin-bottom:8px}
+footer .marca em{font-family:'Great Vibes',cursive;color:var(--dorado2);letter-spacing:0}
+footer a{color:var(--dorado2)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--morado);color:#fff;padding:13px 20px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;font-weight:600;z-index:300;transition:.35s;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="splash"><img src="assets/nova-logo.png" alt=""><div class="marca">NOVA <em>Guide</em></div><div class="credito">Created Xandy ♥</div></div>
+
+<header>
+  <div class="mast">
+    <div class="edicion"><span>San Luis Potosí</span><span id="fechaEdicion">Edición digital</span><span>Revista · Guía · Premios</span></div>
+    <img class="estrella" src="assets/nova-logo.png" alt="Nova dorada de Nova Guide">
+    <h1>NOVA <em>Guide</em></h1>
+    <p class="lema"><b>Michelin con barrio.</b> La guía elegante para decidir qué comer, sin perder el sabor de la calle.</p>
+  </div>
+</header>
+<nav><div class="fila" id="nav"></div></nav>
+
+<main>
+  <div class="buscador">
+    <label class="caja">🔎 <input id="buscar" type="search" placeholder="Busca un lugar, antojo o barrio…"></label>
+    <button class="chip act" data-score="0">Todas</button>
+    <button class="chip" data-score="3.7">3.7 novas o más</button>
+    <button class="chip" data-score="3.8">Lo mejor evaluado</button>
+  </div>
+  <div class="aviso" id="aviso">Te estamos mostrando la edición guardada mientras vuelve la conexión con las reseñas en vivo. ♥</div>
+  <section id="contenido"></section>
+</main>
+
+<footer>
+  <div class="marca">NOVA <em>Guide</em></div>
+  <p>Reseñas nuevas en el blog oficial: <a href="https://novaguidemx.blogspot.com/" target="_blank" rel="noopener">novaguidemx.blogspot.com</a></p>
+  <p style="margin-top:10px;font-family:Inter,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase">Created Xandy ♥ · Revista Digital v1.0</p>
+  <p id="actualizar" style="margin-top:12px"></p>
+</footer>
+
+<div id="lector" aria-hidden="true"></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const ES_APP = new URLSearchParams(location.search).get('app')==='1';
+const VERSION = '1.0';
+const RESPALDO = [{"titulo": "La Oruga y la Cebada — 3.7 novas", "nombre": "La Oruga y la Cebada", "score": 3.7, "fecha": "2026-12-30", "cats": ["Bar", "Evaluaciones"], "link": "https://novaguidemx.blogspot.com/2026/12/la-oruga-y-la-cebada-37-novas.html", "img": "https://me-pos.com/storage/branch/gallery/690bc02060c042.07428007.jpg.80-1600.webp", "resumen": "Cerveza artesanal y terraza con vista a San Francisco, en el corazón del Centro Histórico. Terraza de La Oruga y la Cebada en el Centro Histórico. Foto: ficha pública del lugar / ME-Booking. Entre la Plaza de Aranzazú y ", "contenido": ""}, {"titulo": "Antojitos San Miguelito — 3.7 novas", "nombre": "Antojitos San Miguelito", "score": 3.7, "fecha": "2026-12-29", "cats": ["Antojitos", "Evaluaciones"], "link": "https://novaguidemx.blogspot.com/2026/12/antojitos-san-miguelito-37-novas.html", "img": "https://www.elfinanciero.com.mx/resizer/v2/343CGML4TBFX5ABKJDO36WRHY4.jpg?auth=9b5e151c491ed061f62ed5dce7521fc095634032df7dcf0dd37f14a61191aa4a&width=800&height=1067&quality=85", "resumen": "El barrio que cantó Jorge Negrete, servido en enchiladas potosinas y tacos rojos. Antojitos San Miguelito, frente a la Parroquia de San Miguelito. Foto: Brenda Escudero / El Financiero. Hay barrios que se cantan y barrio", "contenido": ""}, {"titulo": "Sorbetto’s Helado Artesanal — 3.6 novas", "nombre": "Sorbetto’s Helado Artesanal", "score": 3.6, "fecha": "2026-12-28", "cats": ["Evaluaciones", "Heladería"], "link": "https://novaguidemx.blogspot.com/2026/12/sorbettos-helado-artesanal-36-novas.html", "img": "https://lh3.googleusercontent.com/-mA6k0K_FqzU/azKAwSXibAI/AAAAAAAAHTQ/wekZorgLTH8l7ziUgbOxQnJtkKncK65SgCK4BGAsYHQ/s600/foto1.jpg", "resumen": "Helado artesanal con pretensiones gourmet: aquí el antojo se viste de domingo. Cono de helado artesanal de Sorbetto’s. Foto: Instagram oficial de Sorbetto’s. Hay heladerías de barrio que cumplen y heladerías que quieren ", "contenido": ""}, {"titulo": "Santo Mar — 3.7 novas", "nombre": "Santo Mar", "score": 3.7, "fecha": "2026-12-27", "cats": ["Evaluaciones", "Marisquería"], "link": "https://novaguidemx.blogspot.com/2026/12/santo-mar-37-novas.html", "img": "https://resizer.otstatic.com/v4/photos/91687735-3?width=1280&height=720&format=jpg", "resumen": "Mariscos de autor en Carranza: bonito, rico… y la cuenta también se hace notar. Interior de Santo Mar. Foto: ficha pública de Santo Mar en OpenTable. En Carranza, Santo Mar juega en otra liga: no es la marisquería de bar", "contenido": ""}, {"titulo": "Tacos El Pata Chapultepec — 3.6 novas", "nombre": "Tacos El Pata Chapultepec", "score": 3.6, "fecha": "2026-12-26", "cats": ["Evaluaciones", "Taquería"], "link": "https://novaguidemx.blogspot.com/2026/12/tacos-el-pata-chapultepec-36-novas.html", "img": "https://static.wixstatic.com/media/3176ff_3ed404e7bffc44f28adaed371bc00570~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_avif,quality_auto/IMG_7379_edited.jpg", "resumen": "Tacos de cadena con 12 salsas y horario de madrugada en Chapultepec El taco esquinero, el clásico de la casa. Foto: Tacos El Pata, menú oficial de San Luis Potosí Hay taquerías de puesto y taquerías de salón. Tacos El Pa", "contenido": ""}, {"titulo": "Panadería La Superior — 3.6 novas", "nombre": "Panadería La Superior", "score": 3.6, "fecha": "2026-12-25", "cats": ["Evaluaciones", "Panadería"], "link": "https://novaguidemx.blogspot.com/2026/12/panaderia-la-superior-36-novas.html", "img": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhAtjI9CROfDNSrvCZ-eye7FkyLvSn3KIp_cOFTVTY57OmWD2WtBkp9wLe2T7xEzkiWEBH-j6aiHWomf5OvAqzmgTmfIyX2ybcfo4lWueeG0r9ayZhHqbuJ7n23-3B1QlW7fuj8CQ=w1200-h800-k-no", "resumen": "Bolillo, conchas y pasteles de barrio en Himno Nacional Interior de Panadería La Superior, sucursal Zamarripa. Foto: Panadería y Pastelería La Superior / Google Maps Hay panaderías de antojo y panaderías de despensa. La ", "contenido": ""}, {"titulo": "Perro Café — 3.6 novas", "nombre": "Perro Café", "score": 3.6, "fecha": "2026-12-24", "cats": ["Cafetería", "Evaluaciones"], "link": "https://novaguidemx.blogspot.com/2026/12/perro-cafe-36-novas.html", "img": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhtjTU7woQ4iCUTOFiqjU0DMQGoz6gFKae-VIDP3Njxx56loDbOAcb3y3JzLgF7vzfh_dhOWQQ909vxt4RUNsCPlRdRLXlgADaTcvLHUFGpqhDYbp4DkO8A-e0c3Wm2PK3rV8JUWGuaqPr3=w1200", "resumen": "Café, matcha y perritos en pleno Centro Histórico Interior de Perro Café en el Centro Histórico. Foto: M T / Google Maps En 5 de Mayo, a pasos de la Catedral, hay una cafetería que no se toma demasiado en serio el nombre", "contenido": ""}, {"titulo": "Restaurante La Gran Vía — 3.9 novas", "nombre": "Restaurante La Gran Vía", "score": 3.9, "fecha": "2026-12-21", "cats": ["Centro Histórico", "Cocina española", "Evaluaciones", "Restaurante de lujo"], "link": "https://novaguidemx.blogspot.com/2026/12/restaurante-la-gran-via-41-novas.html", "img": "https://images.unsplash.com/photo-1763647738062-d83e44328a6f?q=80&w=1600&auto=format&fit=crop", "resumen": "✦ Re-Comiendo ✦ Cocina española de toda la vida, en pleno Centro Histórico de San Luis Potosí. Paella de mariscos, el plato que todos fotografían antes de probar. (Foto ilustrativa: Unsplash) Hay lugares que no necesitan", "contenido": ""}];
+const SECCIONES = [
+ {id:'portada',nombre:'Portada'},
+ {id:'resenas',nombre:'Reseñas'},
+ {id:'antojitos',nombre:'Antojitos'},
+ {id:'cafes',nombre:'Cafés'},
+ {id:'restaurantes',nombre:'Restaurantes'},
+ {id:'premios',nombre:'Premios Nova'},
+ {id:'favoritos',nombre:'Favoritos ♥'}
+];
+let resenas=[], seccion='portada', texto='', minScore=0, actual=null;
+let favoritos=[]; try{favoritos=JSON.parse(localStorage.getItem('novaFavoritos')||'[]')}catch(e){favoritos=[]}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
+function fechaBonita(f){try{return new Date(f+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}catch(e){return f}}
+function categoria(r){
+ const c=(r.cats||[]).join(' ').toLowerCase();
+ if(/antojito|taquer/.test(c))return 'antojitos';
+ if(/cafeter|panader|helader/.test(c))return 'cafes';
+ return 'restaurantes';
+}
+function etiqueta(r){const m={antojitos:'Antojitos',cafes:'Cafés y dulces',restaurantes:'Restaurantes'};return m[categoria(r)]}
+function esFav(r){return favoritos.includes(r.link)}
+function alternarFav(ev,link){ev.stopPropagation();favoritos=esFav({link})?favoritos.filter(x=>x!==link):favoritos.concat(link);localStorage.setItem('novaFavoritos',JSON.stringify(favoritos));pintar();if(actual&&actual.link===link)pintarLector(actual);toast(esFav({link})?'Guardado en tus favoritos ♥':'Quitado de favoritos')}
+function filtradas(){
+ let lista=resenas.slice();
+ if(seccion==='antojitos'||seccion==='cafes'||seccion==='restaurantes')lista=lista.filter(r=>categoria(r)===seccion);
+ if(seccion==='favoritos')lista=lista.filter(esFav);
+ if(seccion==='premios')lista=lista.slice().sort((a,b)=>(b.score||0)-(a.score||0));
+ if(minScore)lista=lista.filter(r=>(r.score||0)>=minScore);
+ if(texto){const q=texto.toLowerCase();lista=lista.filter(r=>(r.nombre+' '+(r.cats||[]).join(' ')+' '+r.resumen).toLowerCase().includes(q))}
+ return lista;
+}
+function tarjeta(r,i){
+ return `<article class="tarjeta" style="animation-delay:${Math.min(i*60,420)}ms" onclick="abrir('${encodeURIComponent(r.link)}')">
+  <button class="corazon ${esFav(r)?'fav':''}" aria-label="Favorito" onclick="alternarFav(event,'${r.link}')">${esFav(r)?'♥':'♡'}</button>
+  <div class="foto">${r.img?`<img loading="lazy" src="${esc(r.img)}" alt="${esc(r.nombre)}" onerror="this.remove()">`:''}</div>
+  <div class="cuerpo"><div class="meta"><span>${etiqueta(r)}</span><span>${fechaBonita(r.fecha)}</span></div>
+  <h4>${esc(r.nombre)}</h4><p>${esc(r.resumen)}</p>
+  ${r.score?`<span class="puntaje">✦ ${r.score.toFixed(1)} novas</span>`:''}</div></article>`;
+}
+function rejilla(lista){return lista.length?`<div class="rejilla">${lista.map(tarjeta).join('')}</div>`:`<div class="vacio"><div class="grande">✦</div>Aquí todavía no hay reseñas con ese filtro.<br>Prueba con otra palabra o sección, pequeño lector.</div>`}
+function tituloSec(kicker,texto){return `<div class="titulo-seccion"><h3><small>${kicker}</small>${texto}</h3></div>`}
+function pintar(){
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.id===seccion));
+ const lista=filtradas(); let h='';
+ if(seccion==='portada'&&!texto&&!minScore&&resenas.length){
+   const d=resenas[0];
+   h+=`<section class="portada" onclick="abrir('${encodeURIComponent(d.link)}')">
+     ${d.img?`<img src="${esc(d.img)}" alt="${esc(d.nombre)}">`:''}<div class="velo"></div>
+     ${d.score?`<div class="sello"><b>${d.score.toFixed(1)}</b><span>novas</span></div>`:''}
+     <div class="texto"><div class="kicker">Reseña de portada · ${etiqueta(d)}</div><h2>${esc(d.nombre)}</h2><p>${esc(d.resumen)}</p></div></section>`;
+   h+=tituloSec('La edición','Recién evaluados')+rejilla(resenas.slice(1,7));
+   h+=tituloSec('Para decidir rápido','Lo mejor evaluado')+rejilla(resenas.slice().sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,3));
+ }else if(seccion==='premios'){
+   h+=`<section class="panel"><div class="kicker">Premios Nova</div><h3>El reconocimiento de la casa <em>con barrio</em></h3>
+   <p>Un Premio Nova celebra a los lugares que hacen las cosas con oficio: que saben rico, cobran justo, atienden con ganas y mantienen su casa limpia y generosa. Cada reseña se evalúa de <b>1 a 5 novas</b> con los mismos seis criterios, para que puedas comparar un puesto de gorditas y un restaurante de mantel con la misma honestidad.</p>
+   <div class="criterios"><div><b>Sabor</b>Lo primero</div><div><b>Precio</b>Justo</div><div><b>Atención</b>Con ganas</div><div><b>Limpieza</b>Sin peros</div><div><b>Porciones</b>Generosas</div><div><b>Variedad</b>Para volver</div></div></section>`;
+   h+=tituloSec('Cuadro de honor','Los mejor evaluados')+rejilla(lista);
+ }else{
+   const nombres={resenas:'Todas las reseñas',antojitos:'Antojitos con barrio',cafes:'Cafés, pan y helado',restaurantes:'Restaurantes',favoritos:'Tus favoritos'};
+   h+=tituloSec('Nova Guide',nombres[seccion]||'Reseñas')+rejilla(lista);
+ }
+ if(seccion==='portada'&&!texto){
+   h+=tituloSec('La casa','Sobre Nova Guide')+`<section class="sobre"><img src="assets/nova-logo.png" alt="Nova dorada"><div>
+   <h3>Michelin con barrio</h3>
+   <p>Nova Guide nace de cuatro años trabajando en La Europea, entre vino y destilados, y de una pregunta sencilla: <b>¿dónde vale la pena comer hoy en San Luis Potosí?</b> Aquí cada lugar se visita, se prueba y se evalúa en novas, del antojito de esquina al restaurante de celebración, para que decidas con información y con antojo.</p>
+   <p style="margin-top:12px"><a href="https://novaguidemx.blogspot.com/" target="_blank" rel="noopener"><b>Leer el blog oficial →</b></a></p></div></section>`;
+ }
+ $('#contenido').innerHTML=h;
+}
+function limpiarContenido(html){
+ const d=document.createElement('div');d.innerHTML=html||'';
+ d.querySelectorAll('script,style,iframe,form,object,embed').forEach(x=>x.remove());
+ d.querySelectorAll('*').forEach(x=>{[...x.attributes].forEach(a=>{if(/^on/i.test(a.name))x.removeAttribute(a.name)})});
+ d.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+ d.querySelectorAll('img').forEach(i=>{i.loading='lazy';i.removeAttribute('width');i.removeAttribute('height')});
+ return d.innerHTML;
+}
+function abrir(linkCod){
+ const r=resenas.find(x=>x.link===decodeURIComponent(linkCod)); if(!r)return;
+ actual=r; pintarLector(r);
+ const L=$('#lector');L.classList.add('on');L.setAttribute('aria-hidden','false');L.scrollTop=0;document.body.style.overflow='hidden';
+}
+function pintarLector(r){
+ const maps=(r.contenido||'').match(/href="([^"]*(?:google\.com\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)[^"]*)"/i);
+ const cuerpo=r.contenido?limpiarContenido(r.contenido):`<p>${esc(r.resumen)}</p><p>La reseña completa vive en el blog oficial de Nova Guide.</p>`;
+ $('#lector').innerHTML=`
+  <div class="lector-barra"><button onclick="cerrarLector()">← Revista</button><div class="marca">NOVA Guide</div>
+  <button onclick="alternarFav(event,'${r.link}')">${esFav(r)?'♥ Favorito':'♡ Favorito'}</button></div>
+  ${r.img?`<img class="lector-foto" src="${esc(r.img)}" alt="${esc(r.nombre)}">`:''}
+  <article class="articulo"><div class="kicker">${etiqueta(r)} · Reseña Nova Guide</div>
+  <h2>${esc(r.nombre)}</h2><div class="fecha">${fechaBonita(r.fecha)}${r.score?` · ✦ ${r.score.toFixed(1)} novas de 5`:''}</div>
+  <div class="acciones">
+    ${maps?`<a href="${esc(maps[1].replace(/&amp;/g,'&'))}" target="_blank" rel="noopener">📍 Cómo llegar</a>`:''}
+    <button class="claro" onclick="compartir()">Compartir</button>
+    <a class="claro" href="${esc(r.link)}" target="_blank" rel="noopener">Abrir reseña original</a>
+  </div>
+  <div class="contenido">${cuerpo}</div></article>`;
+}
+function cerrarLector(){const L=$('#lector');if(!L.classList.contains('on'))return false;L.classList.remove('on');L.setAttribute('aria-hidden','true');document.body.style.overflow='';actual=null;return true}
+async function compartir(){
+ if(!actual)return;const datos={title:actual.titulo,text:'Mira esta reseña de Nova Guide: '+actual.nombre,url:actual.link};
+ try{if(navigator.share)await navigator.share(datos);else{await navigator.clipboard.writeText(actual.link);toast('Enlace copiado ♥')}}catch(e){}
+}
+function desdeFeed(datos){
+ const entradas=(datos&&datos.feed&&datos.feed.entry)||[];
+ return entradas.map(e=>{
+  const titulo=e.title.$t, contenido=(e.content&&e.content.$t)||'';
+  const m=titulo.match(/([\d.]+)\s*novas/i);
+  const imgs=[...contenido.matchAll(/<img[^>]+src="([^"]+)"/gi)].map(x=>x[1].replace(/&amp;/g,'&'));
+  const tmp=document.createElement('div');tmp.innerHTML=contenido;
+  const textoPlano=(tmp.textContent||'').replace(/\s+/g,' ').replace('✦ NOVA GUIDE ✦','').trim();
+  return {titulo,nombre:titulo.replace(/\s*—.*$/,''),score:m?parseFloat(m[1]):null,
+   fecha:(e.published.$t||'').slice(0,10),cats:(e.category||[]).map(c=>c.term),
+   link:(e.link.find(l=>l.rel==='alternate')||{}).href||'',img:imgs[0]||'',
+   resumen:textoPlano.slice(0,220),contenido};
+ }).filter(r=>r.link);
+}
+function cargar(){
+ resenas=RESPALDO; pintar();
+ const cb='novaFeed'+Date.now();
+ const s=document.createElement('script');
+ const timer=setTimeout(()=>{if(!window[cb+'Ok'])$('#aviso').classList.add('on')},7000);
+ window[cb]=datos=>{
+   window[cb+'Ok']=true;clearTimeout(timer);
+   const vivas=desdeFeed(datos);
+   if(vivas.length){resenas=vivas;$('#aviso').classList.remove('on');pintar()}
+   else $('#aviso').classList.add('on');
+ };
+ s.onerror=()=>{clearTimeout(timer);$('#aviso').classList.add('on')};
+ s.src='https://novaguidemx.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=50&callback='+cb;
+ document.head.appendChild(s);
+}
+function revisarActualizacion(){
+ if(!ES_APP)return;
+ fetch('https://api.github.com/repos/lilxandy/nova-guide-revista/releases/latest')
+  .then(r=>r.ok?r.json():null).then(j=>{
+   if(!j||!j.tag_name)return;
+   const nueva=j.tag_name.replace(/^v/,'');
+   if(nueva!==VERSION){
+     const apk=(j.assets||[]).find(a=>/\.apk$/i.test(a.name));
+     $('#actualizar').innerHTML=`<a href="${apk?apk.browser_download_url:j.html_url}" target="_blank" rel="noopener">✦ Hay una edición nueva de la app (${esc(j.tag_name)}). Toca para actualizar.</a>`;
+   }
+  }).catch(()=>{});
+}
+/* Arranque */
+$('#nav').innerHTML=SECCIONES.map(s=>`<button data-id="${s.id}" onclick="seccion='${s.id}';pintar();window.scrollTo({top:0,behavior:'smooth'})">${s.nombre}</button>`).join('');
+$('#fechaEdicion').textContent=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('#buscar').addEventListener('input',e=>{texto=e.target.value.trim();if(texto&&seccion==='portada')seccion='resenas';pintar()});
+document.querySelectorAll('[data-score]').forEach(b=>b.onclick=()=>{minScore=parseFloat(b.dataset.score);document.querySelectorAll('[data-score]').forEach(x=>x.classList.toggle('act',x===b));if(minScore&&seccion==='portada')seccion='resenas';pintar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarLector()});
+if(ES_APP){const sp=$('#splash');sp.classList.add('on');setTimeout(()=>{sp.classList.add('fuera');setTimeout(()=>sp.remove(),800)},1900)}
+cargar(); revisarActualizacion();
+</script>
+</body>
+</html>
